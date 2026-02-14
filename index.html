@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mahi 💗</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&family=Dancing+Script&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(to bottom right, #ffd6e7, #ffeaf4);
+            overflow: hidden;
+            font-family: 'Indie Flower', cursive;
+            height: 100vh;
+        }
+
+        nav {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 2000; /* Way above everything */
+        }
+
+        nav button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Pacifico';
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Great Vibes';
+            font-size: clamp(50px, 8vw, 90px);
+            color: #ff4d88;
+            z-index: 10;
+        }
+
+        .btn-box {
+            position: relative;
+            z-index: 5000;
+            display: flex;
+            gap: 20px;
+        }
+
+        .main {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            font-family: 'Pacifico';
+        }
+
+        #yes { background: #ff4d88; color: white; box-shadow: 0 5px 15px rgba(255, 77, 136, 0.4); }
+        #yes:hover { transform: scale(1.1); background: #ff1b6b; }
+        
+        #no { background: white; color: #ff4d88; border: 2px solid #ff4d88; position: relative; }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #d81b60; 
+            color: white;
+            padding: 40px;
+            border-radius: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 40px;
+            display: none;
+            z-index: 10000;
+            text-align: center;
+            border: 5px solid #fff;
+            width: 80%;
+            max-width: 500px;
+        }
+
+        .glider {
+        position: absolute;
+        font-size: 70px;
+        user-select: none;
+        z-index: 1;
+        opacity: 0.5;
+        pointer-events: none;
+        filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+        animation-timing-function: linear, ease-in-out;
+        animation-iteration-count: infinite, infinite;
+        }
+
+
+        @keyframes glideRight { from { left: -20%; } to { left: 120%; } }
+        @keyframes glideLeft { from { left: 120%; } to { left: -20%; } }
+        @keyframes glideUp { from { top: 120%; } to { top: -20%; } }
+        @keyframes glideDown { from { top: -20%; } to { top: 120%; } }
+        @keyframes wiggleX {
+        0%   { transform: translateX(0); }
+        25%  { transform: translateX(40px); }
+        50%  { transform: translateX(-40px); }
+        75%  { transform: translateX(25px); }
+        100% { transform: translateX(0); }
+        }
+
+        @keyframes wiggleY {
+        0%   { transform: translateY(0); }
+        25%  { transform: translateY(35px); }
+        50%  { transform: translateY(-35px); }
+        75%  { transform: translateY(20px); }
+        100% { transform: translateY(0); }
+        }
+
+        .hidden { display: none; }
+        
+        #letter {
+            overflow-y: auto;
+        }
+
+        #letter::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #letter::-webkit-scrollbar-thumb {
+            background: rgba(255, 77, 136, 0.6);
+            border-radius: 10px;
+        }       
+        #gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            padding: 120px 40px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        #gallery img:hover {
+            transform: scale(1.05);
+        }
+        #us {
+            justify-content: flex-start;   /* allow content to grow downward */
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+
+        #gallery {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('us')">Us</button>
+    <button onclick="showPage('letter')">For You</button>
+</nav>
+
+<div class="popup" id="popup">
+    🌹❤️ Yayyy! I love you sooo muchhhhh ❤️🌹<br>
+    <span style="font-size: 25px;">You're the bestest person I've ever seen :p 💖</span>
+</div>
+
+<section id="home">
+
+    <div class="glider" style="top: 5%; animation: glideDown 15s linear infinite;">🎈</div>
+    <div class="glider" style="top: 35%; animation: glideDown 18s linear infinite;">💓</div>
+    <div class="glider" style="top: 55%; animation: glideDown 15s linear infinite;">🌺</div>
+    <div class="glider" style="top: 75%; animation: glideDown 17s linear infinite;">💮</div>
+    <div class="glider" style="top: 95%; animation: glideDown 21s linear infinite;">🌼</div>
+
+    <div class="glider" style="top: 45%; animation: glideDown 15s linear infinite;">💘</div>
+    <div class="glider" style="top: 65%; animation: glideDown 8s linear infinite;">🌸</div>
+    <div class="glider" style="top: 85%; animation: glideDown 18s linear infinite;">🌹</div>
+
+    <div class="glider" style="top: 26%; animation: glideDown 21s linear infinite;">💮</div>
+    <div class="glider" style="top: 14%; animation: glideDown 16s linear infinite;">💘</div>
+    <div class="glider" style="top: 32%; animation: glideDown 24s linear infinite;">🌹</div>
+    <div class="glider" style="top: 51%; animation: glideDown 21s linear infinite;">❤️</div>
+    <div class="glider" style="top: 69%; animation: glideDown 23s linear infinite;">🌼</div>
+
+
+    <div class="glider" style="bottom: 15%; animation: glideUp 11s linear infinite;">💕</div>
+    <div class="glider" style="bottom: 35%; animation: glideUp 18s linear infinite;">💓</div>
+    <div class="glider" style="bottom: 55%; animation: glideUp 15s linear infinite;">🌺</div>
+    <div class="glider" style="bottom: 75%; animation: glideUp 13s linear infinite;">💮</div>
+    <div class="glider" style="bottom: 95%; animation: glideUp 21s linear infinite;">🌼</div>
+
+    <div class="glider" style="bottom: 5%; animation: glideUp 17s linear infinite;">❤️</div>
+    <div class="glider" style="bottom: 25%; animation: glideUp 10s linear infinite;">💞</div>
+    <div class="glider" style="bottom: 65%; animation: glideUp 8s linear infinite;">🌸</div>
+    <div class="glider" style="bottom: 85%; animation: glideUp 18s linear infinite;">🌹</div>
+
+    <div class="glider" style="bottom: 32%; animation: glideUp 24s linear infinite;">🌹</div>
+    <div class="glider" style="bottom: 51%; animation: glideUp 21s linear infinite;">❤️</div>
+    <div class="glider" style="bottom: 69%; animation: glideUp 23s linear infinite;">🌼</div>
+    <div class="glider" style="bottom: 88%; animation: glideUp 27s linear infinite;">🎈</div>
+
+
+    <div class="glider" style="left: 15%; animation: glideRight 11s linear infinite;">💕</div>
+    <div class="glider" style="left: 55%; animation: glideRight 15s linear infinite;">🌺</div>
+    <div class="glider" style="left: 75%; animation: glideRight 17s linear infinite;">💮</div>
+    <div class="glider" style="left: 95%; animation: glideRight 21s linear infinite;">🌼</div>
+
+    <div class="glider" style="left: 9%; animation: glideRight 17s linear infinite;">❤️</div>
+    <div class="glider" style="left: 45%; animation: glideRight 15s linear infinite;">💘</div>
+    <div class="glider" style="left: 65%; animation: glideRight 8s linear infinite;">🌸</div>
+    <div class="glider" style="left: 85%; animation: glideRight 18s linear infinite;">🌹</div>
+
+    <div class="glider" style="left: 26%; animation: glideRight 21s linear infinite;">💮</div>
+    <div class="glider" style="left: 32%; animation: glideRight 24s linear infinite;">🌹</div>
+    <div class="glider" style="left: 69%; animation: glideRight 23s linear infinite;">🌼</div>
+    <div class="glider" style="left: 88%; animation: glideRight 27s linear infinite;">🎈</div>
+
+
+    <div class="glider" style="right: 15%; animation: glideLeft 11s linear infinite;">💕</div>
+    <div class="glider" style="right: 35%; animation: glideLeft 18s linear infinite;">💓</div>
+    <div class="glider" style="right: 55%; animation: glideLeft 15s linear infinite;">🌺</div>
+    <div class="glider" style="right: 95%; animation: glideLeft 21s linear infinite;">🌼</div>
+
+    <div class="glider" style="right: 5%; animation: glideLeft 17s linear infinite;">❤️</div>
+    <div class="glider" style="right: 45%; animation: glideLeft 15s linear infinite;">💘</div>
+    <div class="glider" style="right: 75%; animation: glideLeft 8s linear infinite;">🌸</div>
+    <div class="glider" style="right: 85%; animation: glideLeft 18s linear infinite;">🌹</div>
+
+    <div class="glider" style="right: 24%; animation: glideLeft 21s linear infinite;">💮</div>
+    <div class="glider" style="right: 32%; animation: glideLeft 24s linear infinite;">🌹</div>
+    <div class="glider" style="right: 69%; animation: glideLeft 23s linear infinite;">🌼</div>
+    <div class="glider" style="right: 88%; animation: glideLeft 27s linear infinite;">🎈</div>
+
+    <h1>Will You Be My Valentine?</h1>
+    <div class="btn-box">
+        <button class="main" id="yes">YES 💗</button>
+        <button class="main" id="no">No :(</button>
+    </div>
+</section>
+
+<section id="us" class="hidden">
+    <h1>Our Moments 🐰</h1>
+    <div id="gallery"></div>
+</section>
+
+<section id="letter" class="hidden">
+    <h1>Dear Lover 💌</h1>
+    <p style="max-width:600px; font-size: 24px; background: rgba(255,255,255,0.8); padding: 30px; border-radius: 30px;">
+        <br>
+        I genuinely can't believe this is our second valentine's day together.<br>
+        Though one thing that i can proudly say is that I've never been happier before.<br>Even though we're kilometers apart, you feel the closest to me. Heh distance exists in maps not in our hearts :p. Every mile between us is something we'll laugh about someday.<br>
+        The way you have lit up my life in the last 15 months is something my younger self wouldn't even be able to comprehend.<br>
+        I'll never get tired of yapping about how pretty and perfect you are.<br> The way you look at me and the way you smile while doing so never fails to make me blush fr.<br>
+        I love how you react when you like something and i love how you laugh and my silly stupid jokes.<br> You genuinely make me feel like i have a worth and im not useless afterall.<br> And i love how you care for me both physically and emotionally. The way you used to dry my hair omg.
+        I can't tell you enough how wholesome that feels to me. I love your presence so much love.
+        <br><br>
+        I know the distance between us is a lil tiring but it definitely isn't bad enough to shake our love and what we have built in these past times.<br>Even from 2345km away, you're the one my heart seeks the most all the time.<br>
+        There are days when i miss you more than usual and i miss you so much that it physically starts hurting me. There are days when all i want is to be with you.
+        But hey this is what i have chosen and i'll never regret the decision of choosing you for lifetime and i'll do it a thousand times over if i have to.<br>
+        I've always believed that choosing you was the best decision i've ever made and this stupid distance can't shake my faith in you and our love.<br>
+        <br>
+        You are literally the only thing i actually need to live. You are the motivation that gets me through everyday. And no you don't need to be "better" to deserve me. You are already the most perfect and awesomest person i've ever seen. <br>
+        There is no competition. I'd choose you over myself, let alone somebody else :3.<br>You never have to worry about getting replaced I promise. I'd rather not live at all than live with somebody else :p.<br>
+        And i want you to know that you're seen and your emotions are not overlooked and are very valuable to me. I know you overthink and get emotional easily but hey that's one thing i love a lot about you. <br>
+        I'm proud of you for not running away from your emotions and actually communicating them. I'll never ever get tired of reassuring you. I genuinely love everything about you.<br>
+        And my feelings for you aren't temporary or fragile. They are not going anywhere. I have chosen you and i'll keep choosing you over and over again.<br>
+        <br>
+        You matter so much to me and i'd do anything for you. it's not just your looks that make my heart melt. It's you. Everything you do and however you are, i genuinely love the typa person you are.<br>
+        I've never felt calmer than when im with you. you genuinely make me feel like home.<br>
+        Even in the hardest days when everything feels hopeless, you feel like one warm light that has always given me shelter in your sanctuary.<br>
+        You make me want to be a better person and do better at life. Like everyday i'm trying to make myself better to be able to deserve you.<br>
+        Loving you feels safe, it feels right and it's what my heart wants to do 24/7.<br><br>
+        I trust you with everything i have. I not only trust you with my heart but i trust you with my peace, my sanity, my life. I trust your heart, your intentions, your love. And i want to be someone you can trust too.<br>
+        Not only with secrets or gossips but with your love and peace. I want to be someone you can feel safe to trust too.<br>
+        I know when i have nothing, i can turn to you and i'll find everything that i've ever wanted. I've never felt this much emotionally close to anybody before you.<br><br>
+        Thank you so much for making my life so colourful and warm. I promise to keep trying with what we've built all this time and not give up on you and anything that's between us.<br> I'll keep choosing you everyday, even on the most boring and dim days. <br>
+        I'm always here for you honey, maybe not physically but always emotionally. I love to love you so much and i's so so proud of having you as my girlfriend.<br>
+        <br>💗<br>
+        P.S. ik this letter might feel repetitive but i just want you to know that you're loved, you're seen, you're heard, and your feelings are understood.<br> Thank you so much for choosing me honey. <br> Happy Valentine's Day
+    </p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const popup = document.getElementById('popup');
+
+function triggerConfetti() {
+    const duration = 5 * 1000;
+    const animationEnd = Date.now() + duration;
+    const heart = confetti.shapeFromText({ text: '❤️', scalar: 10 });
+    const rose = confetti.shapeFromText({ text: '🌹', scalar: 10 });
+
+    (function frame() {
+        const timeLeft = animationEnd - Date.now();
+        if (timeLeft <= 0) return;
+
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 70,
+            origin: { x: 0, y: 0.7 },
+            shapes: [heart, rose],
+            gravity: 0.5,
+            ticks: 100,
+            scalar: 2.5
+        });
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 70,
+            origin: { x: 1, y: 0.7 },
+            shapes: [heart, rose],
+            gravity: 0.5,
+            ticks: 100,
+            scalar: 2.5
+        });
+
+        requestAnimationFrame(frame);
+    }());
+}
+
+yesBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    popup.style.display = 'block';
+    triggerConfetti();
+});
+noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+
+window.addEventListener('click', (e) => {
+    if (e.target !== yesBtn) {
+        popup.style.display = 'none';
+    }
+});
+
+function showPage(page) {
+    document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+    const active = document.getElementById(page);
+    active.classList.remove('hidden');
+
+    if (page === 'letter' || page === 'us') {
+        document.body.style.overflowY = 'auto';
+    } else {
+        document.body.style.overflowY = 'hidden';
+        window.scrollTo(0, 0);
+    }
+}
+
+
+
+const gallery = document.getElementById('gallery');
+
+const images = [
+    'images/img1.jpeg',
+    'images/img2.jpeg',
+    'images/img3.jpeg',
+    'images/img4.jpeg',
+    'images/img5.jpeg',
+    'images/img6.jpeg',
+    'images/img7.jpeg',
+    'images/img8.jpeg',
+    'images/img9.jpeg',
+    'images/img10.jpeg',
+    'images/img11.jpeg',
+    'images/img12.jpeg',
+    'images/img13.jpeg',
+    'images/img14.jpeg'
+];
+
+images.forEach(src => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Us 💗';
+    gallery.appendChild(img);
+});
+
+document.querySelectorAll('.glider').forEach(glider => {
+    const glideDuration = 12 + Math.random() * 15;
+    const wiggleDuration = 2 + Math.random() * 3;
+
+    const wiggleAnim = Math.random() > 0.5 ? 'wiggleX' : 'wiggleY';
+
+    const existingAnim = glider.style.animation;
+
+    glider.style.animation = `
+        ${existingAnim},
+        ${wiggleAnim} ${wiggleDuration}s ease-in-out infinite
+    `;
+
+    glider.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+});
+document.querySelectorAll('.glider').forEach(glider => {
+    if (glider.style.animation.includes('glideUp') ||
+        glider.style.animation.includes('glideDown')) {
+        glider.style.left = Math.random() * 95 + 'vw';
+    }
+
+    if (glider.style.animation.includes('glideLeft') ||
+        glider.style.animation.includes('glideRight')) {
+        glider.style.top = Math.random() * 95 + 'vh';
+    }
+});
+
+</script>
+</body>
+</html>
